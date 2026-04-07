@@ -390,12 +390,13 @@
       <article class="slide" data-index="6" data-module="1" data-tone="yellow">
         <div class="slide-content">
           <p class="slide-kicker">07 · Setup del Entorno</p>
-          <h2>Paso 4: Inicializar OpenSpec</h2>
-          <p>Un único comando que crea la estructura donde van a vivir todos los artefactos del proyecto: propuestas, diseños técnicos, tareas y specs finales.</p>
+          <h2>Paso 4: Instalar e inicializar OpenSpec</h2>
+          <p>Dos comandos que se corren una sola vez. Primero instalás el CLI de OpenSpec globalmente, después lo inicializás en el proyecto. Esto crea la estructura donde van a vivir todos los artefactos: propuestas, diseños técnicos, tareas y specs finales.</p>
           <div class="note">
-            <strong style="color:var(--accent)">Este comando se corre una sola vez</strong>, al comienzo del proyecto. Genera la carpeta <span class="cmd">openspec/</span> que desde ese momento es la fuente de verdad del sistema — el agente la lee antes de cada implementación.
+            <strong style="color:var(--accent)">Ambos comandos se corren una sola vez</strong> al inicio del proyecto. La carpeta <span class="cmd">openspec/</span> que genera es la fuente de verdad del sistema — se versiona en git junto al código.
           </div>
-          <div style="margin-top:12px">
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+            <code style="background:var(--gray0);border:1px solid var(--line);border-radius:8px;padding:8px 14px;color:var(--green);font-size:0.82rem;display:block">npm install -g @fission-ai/openspec</code>
             <code style="background:var(--gray0);border:1px solid var(--line);border-radius:8px;padding:8px 14px;color:var(--green);font-size:0.82rem;display:block">npx @fission-ai/openspec@latest init</code>
           </div>
           <p style="margin-top:12px;font-size:0.85rem">Después: commitear <span class="cmd">openspec/</span> al repo como cualquier otro archivo del proyecto.</p>
@@ -439,9 +440,9 @@
         <div class="slide-content">
           <p class="slide-kicker">08 · Los 3 Documentos</p>
           <h2>Qué contiene cada documento y para qué sirve</h2>
-          <p>Los tres archivos que te dieron no son para leer de corrido — son para extraer contexto específico en cada fase del desarrollo. El agente los lee a través del MCP de filesystem.</p>
+          <p>Los tres archivos que te dieron no son para leer de corrido — son para extraer contexto específico en cada fase del desarrollo. El agente los lee usando sus <strong style="color:var(--fg)">tools nativas</strong> (Read, Glob, Grep) que tiene disponibles por defecto en Claude Code.</p>
           <div class="note">
-            <strong style="color:var(--accent)">No los copies y pegues manualmente.</strong> El agente los lee solo cuando le decís qué change estás trabajando. Ese es el punto del MCP: el agente accede a los archivos él mismo.
+            <strong style="color:var(--accent)">No los copies y pegues manualmente.</strong> Cuando le decís al agente qué change vas a trabajar, él usa sus tools para leer los archivos que necesita del proyecto. Los MCPs son opcionales y sirven para conectar herramientas externas como una base de datos, Stitch (diseño con IA), GitHub, etc. — no son necesarios para leer archivos locales.
           </div>
         </div>
         <figure class="slide-figure">
@@ -473,7 +474,7 @@
         <div class="slide-content">
           <p class="slide-kicker">09 · Los 3 Documentos</p>
           <h2>Cómo el agente convierte docs en artefactos</h2>
-          <p>Cuando ejecutás <span class="cmd">/opsx:propose us-001-auth</span>, el agente usa el MCP de filesystem para leer los 3 documentos y genera tres artefactos concretos — no texto genérico, sino decisiones técnicas reales basadas en <em>tu</em> proyecto.</p>
+          <p>Cuando ejecutás <span class="cmd">/opsx:propose us-001-auth</span>, el agente usa sus <strong style="color:var(--fg)">tools nativas</strong> para leer los 3 documentos del proyecto y genera tres artefactos concretos — no texto genérico, sino decisiones técnicas reales basadas en <em>tu</em> proyecto.</p>
           <div class="note">
             <strong style="color:var(--accent)">proposal.md</strong> = el QUÉ y el POR QUÉ (negocio)<br/>
             <strong style="color:var(--blue)">design.md</strong> = el CÓMO técnico (arquitectura)<br/>
