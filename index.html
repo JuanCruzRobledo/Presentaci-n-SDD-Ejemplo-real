@@ -204,7 +204,7 @@
           <h2>La cadena completa que vas a usar</h2>
           <p>No son herramientas sueltas — son piezas de un sistema. Cada capa tiene un rol específico. Si falta una, el sistema pierde potencia.</p>
           <div class="note">
-            <strong style="color:var(--accent)">Claude Code</strong> es el cliente. <strong style="color:var(--blue)">MCPs</strong> son sus manos. <strong style="color:var(--purple)">Skills</strong> son su entrenamiento. <strong style="color:var(--green)">OPSX</strong> es la metodología que los une.
+            <strong style="color:var(--accent)">Open Code</strong> es el agente principal. <strong style="color:var(--blue)">MCPs</strong> son sus manos. <strong style="color:var(--purple)">Skills</strong> son su entrenamiento. <strong style="color:var(--green)">OPSX</strong> es la metodología que los une. También podés usar <strong style="color:var(--accent)">Claude Code</strong> como agente.
           </div>
         </div>
         <figure class="slide-figure">
@@ -213,17 +213,18 @@
               <filter id="glow-g"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
             </defs>
             <text x="260" y="22" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">LA CADENA COMPLETA</text>
-            <!-- Claude Code -->
-            <rect x="160" y="36" width="200" height="52" rx="12" fill="#1c212c" stroke="#e0c15a" stroke-width="2" filter="url(#glow-g)"/>
-            <text x="260" y="58" text-anchor="middle" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="13" font-weight="700">Claude Code</text>
-            <text x="260" y="76" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">cliente que ejecuta el agente</text>
+            <!-- Open Code -->
+            <rect x="160" y="36" width="200" height="62" rx="12" fill="#1c212c" stroke="#e0c15a" stroke-width="2" filter="url(#glow-g)"/>
+            <text x="260" y="57" text-anchor="middle" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="13" font-weight="700">Open Code</text>
+            <text x="260" y="73" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">agente principal de IA</text>
+            <text x="260" y="87" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="8">(también: Claude Code)</text>
             <!-- Skills -->
-            <line x1="180" y1="88" x2="130" y2="126" stroke="#a3b5d6" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="180" y1="98" x2="130" y2="126" stroke="#a3b5d6" stroke-width="1.5" stroke-dasharray="4 3"/>
             <rect x="30" y="128" width="190" height="52" rx="12" fill="#1c212c" stroke="#a3b5d6" stroke-width="1.5"/>
             <text x="125" y="150" text-anchor="middle" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">Skills</text>
             <text x="125" y="167" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">instrucciones de comportamiento</text>
             <!-- MCPs -->
-            <line x1="340" y1="88" x2="390" y2="126" stroke="#7fb4ca" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="340" y1="98" x2="390" y2="126" stroke="#7fb4ca" stroke-width="1.5" stroke-dasharray="4 3"/>
             <rect x="300" y="128" width="190" height="52" rx="12" fill="#1c212c" stroke="#7fb4ca" stroke-width="1.5"/>
             <text x="395" y="150" text-anchor="middle" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">MCPs</text>
             <text x="395" y="167" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">filesystem · github · postgres</text>
@@ -250,40 +251,36 @@
       <article class="slide" data-index="3" data-module="1" data-tone="yellow">
         <div class="slide-content">
           <p class="slide-kicker">04 · Setup del Entorno</p>
-          <h2>Paso 1: Instalar Claude Code</h2>
-          <p>Claude Code es el cliente de terminal que conecta el modelo con tu sistema de archivos, tu git, tu terminal. Sin él, el agente vive en una burbuja de texto.</p>
+          <h2>Paso 1: El entorno ya instalado</h2>
+          <p>Antes de esta clase instalaste el entorno completo — con <strong style="color:var(--accent)">Open Code</strong> como agente principal. Todo el detalle está en la presentación <em>Instalación del Entorno Profesional</em>.</p>
           <div class="note">
-            <strong style="color:var(--accent)">¿Por qué no el chat web?</strong> El chat web no puede leer tus archivos, no puede hacer commits, no puede ejecutar comandos. Claude Code sí.
+            <strong style="color:var(--accent)">¿Todavía no lo instalaste?</strong> Hacelo antes de continuar. Sin el entorno armado no podés ejecutar ninguno de los comandos que vienen a continuación.
           </div>
-          <div class="pill-row">
-            <code style="background:var(--gray0);border:1px solid var(--line);border-radius:8px;padding:8px 14px;color:var(--green);font-size:0.82rem;display:block;margin-top:8px">npm install -g @anthropic-ai/claude-code</code>
-          </div>
-          <p style="margin-top:12px;font-size:0.85rem">Luego abrís tu proyecto y escribís simplemente: <span class="cmd">claude</span></p>
+          <p style="margin-top:12px;font-size:0.85rem">Si ya lo tenés instalado, verificá que el agente arranque en tu proyecto con: <span class="cmd">open-code .</span> o <span class="cmd">claude</span></p>
         </div>
         <figure class="slide-figure">
           <svg viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <text x="260" y="22" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">CLAUDE CODE EN ACCIÓN</text>
-            <!-- terminal window -->
-            <rect x="30" y="36" width="460" height="290" rx="14" fill="#06080f" stroke="#313342" stroke-width="1.5"/>
-            <rect x="30" y="36" width="460" height="32" rx="14" fill="#1c212c"/>
-            <rect x="30" y="52" width="460" height="16" fill="#1c212c"/>
-            <circle cx="54" cy="52" r="6" fill="#cb7c94" opacity="0.8"/>
-            <circle cx="74" cy="52" r="6" fill="#e0c15a" opacity="0.8"/>
-            <circle cx="94" cy="52" r="6" fill="#b7cc85" opacity="0.8"/>
-            <text x="260" y="56" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="10">Terminal — food-store</text>
-            <!-- prompt lines -->
-            <text x="50" y="92" fill="#b7cc85" font-family="Courier New,monospace" font-size="11">$ npm install -g @anthropic-ai/claude-code</text>
-            <text x="50" y="112" fill="#8394A3" font-family="Courier New,monospace" font-size="10">added 847 packages in 12s</text>
-            <text x="50" y="132" fill="#8394A3" font-family="Courier New,monospace" font-size="10">✓ claude-code installed globally</text>
-            <line x1="40" y1="145" x2="480" y2="145" stroke="#1c212c" stroke-width="1"/>
-            <text x="50" y="166" fill="#b7cc85" font-family="Courier New,monospace" font-size="11">$ cd food-store &amp;&amp; claude</text>
-            <text x="50" y="188" fill="#e0c15a" font-family="Courier New,monospace" font-size="11">╔════════════════════════════════╗</text>
-            <text x="50" y="204" fill="#e0c15a" font-family="Courier New,monospace" font-size="11">║     Claude Code v1.x           ║</text>
-            <text x="50" y="220" fill="#e0c15a" font-family="Courier New,monospace" font-size="11">║     Agente: sdd-orchestrator   ║</text>
-            <text x="50" y="236" fill="#e0c15a" font-family="Courier New,monospace" font-size="11">╚════════════════════════════════╝</text>
-            <text x="50" y="260" fill="#a3b5d6" font-family="Courier New,monospace" font-size="11">MCPs conectados: filesystem ✓</text>
-            <text x="50" y="276" fill="#a3b5d6" font-family="Courier New,monospace" font-size="11">Skills cargadas: openspec-* ✓</text>
-            <text x="50" y="296" fill="#8394A3" font-family="Courier New,monospace" font-size="11">❯ _</text>
+            <text x="260" y="22" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">ENTORNO INSTALADO</text>
+            <!-- Open Code -->
+            <rect x="30" y="36" width="460" height="64" rx="12" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="58" y="65" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="20" font-weight="700">✓</text>
+            <text x="90" y="59" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">Open Code</text>
+            <text x="90" y="77" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">agente de IA — open source, multi-proveedor, de terminal (también: Claude Code)</text>
+            <!-- Go -->
+            <rect x="30" y="112" width="460" height="64" rx="12" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="58" y="141" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="20" font-weight="700">✓</text>
+            <text x="90" y="135" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">Go 1.24+</text>
+            <text x="90" y="153" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">requerido por JR-Stack — el binario jr-stack está compilado en Go</text>
+            <!-- JR-Stack -->
+            <rect x="30" y="188" width="460" height="64" rx="12" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="58" y="217" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="20" font-weight="700">✓</text>
+            <text x="90" y="211" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">JR-Stack</text>
+            <text x="90" y="229" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">orchestrator OPSX · Engram (memoria) · Context7 (documentación actualizada)</text>
+            <!-- OpenSpec -->
+            <rect x="30" y="264" width="460" height="64" rx="12" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
+            <text x="58" y="293" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="20" font-weight="700">✓</text>
+            <text x="90" y="287" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700">OpenSpec CLI</text>
+            <text x="90" y="305" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">framework SDD — gestiona cambios, artefactos y specs del proyecto</text>
           </svg>
         </figure>
       </article>
@@ -341,13 +338,13 @@
           <h2>Paso 3: Instalar Skills</h2>
           <p>Las Skills son archivos de instrucciones que dicen al agente <em>cómo</em> tiene que trabajar. Sin skills, el agente improvisa. Con las skills correctas, sigue tu metodología y conoce tu stack.</p>
           <div class="note">
-            <strong style="color:var(--accent)">Para Food Store</strong> necesitás instalar las skills de OPSX. Cada una define el comportamiento para una fase del workflow: explorar, proponer, implementar, archivar.
+            <strong style="color:var(--accent)">Para Food Store</strong> usás skills de mejores prácticas. Cada una enseña al agente cómo comportarse en situaciones concretas: implementar, debuggear, testear, revisar código.
           </div>
           <div style="margin-top:14px;display:flex;flex-direction:column;gap:6px">
-            <span><span class="tag tag-green">openspec-explore</span> &nbsp;piensa antes de comprometerse</span>
-            <span><span class="tag tag-blue">openspec-propose</span> &nbsp;genera propuesta + diseño + tareas</span>
-            <span><span class="tag tag-purple">openspec-apply</span> &nbsp;implementa tarea por tarea</span>
-            <span><span class="tag tag-cyan">openspec-archive</span> &nbsp;sincroniza specs y cierra el change</span>
+            <span><span class="tag tag-green">fastapi-templates</span> &nbsp;genera FastAPI con patrones de producción</span>
+            <span><span class="tag tag-blue">systematic-debugging</span> &nbsp;diagnostica bugs con metodología, no con suerte</span>
+            <span><span class="tag tag-purple">test-driven-development</span> &nbsp;implementa siempre con tests primero</span>
+            <span><span class="tag tag-cyan">code-review-excellence</span> &nbsp;revisión crítica del código generado</span>
           </div>
         </div>
         <figure class="slide-figure">
@@ -355,21 +352,21 @@
             <text x="260" y="22" text-anchor="middle" fill="#A1AABB" font-family="Space Grotesk,sans-serif" font-size="10" letter-spacing="2">QUÉ HACE CADA SKILL</text>
             <!-- skill cards -->
             <rect x="24" y="36" width="228" height="68" rx="12" fill="#1c212c" stroke="#b7cc85" stroke-width="1.5"/>
-            <text x="44" y="58" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">openspec-explore</text>
-            <text x="44" y="75" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Investiga el codebase. Identifica riesgos.</text>
-            <text x="44" y="90" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">NO genera código. Solo piensa con vos.</text>
+            <text x="44" y="58" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">fastapi-templates</text>
+            <text x="44" y="75" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Genera FastAPI con routers, servicios y</text>
+            <text x="44" y="90" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">repositorios listos para producción.</text>
             <rect x="268" y="36" width="228" height="68" rx="12" fill="#1c212c" stroke="#7fb4ca" stroke-width="1.5"/>
-            <text x="288" y="58" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">openspec-propose</text>
-            <text x="288" y="75" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Lee tus docs y genera proposal.md,</text>
-            <text x="288" y="90" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">design.md y tasks.md en un paso.</text>
+            <text x="288" y="58" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">systematic-debugging</text>
+            <text x="288" y="75" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Diagnostica bugs con metodología.</text>
+            <text x="288" y="90" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">No más "probá esto a ver qué pasa".</text>
             <rect x="24" y="120" width="228" height="68" rx="12" fill="#1c212c" stroke="#a3b5d6" stroke-width="1.5"/>
-            <text x="44" y="142" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">openspec-apply</text>
-            <text x="44" y="159" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Lee tasks.md + design.md. Implementa</text>
-            <text x="44" y="174" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">tarea por tarea. Marca completadas.</text>
+            <text x="44" y="142" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">test-driven-development</text>
+            <text x="44" y="159" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Test primero, código después. Cada</text>
+            <text x="44" y="174" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">tarea del tasks.md empieza con un test.</text>
             <rect x="268" y="120" width="228" height="68" rx="12" fill="#1c212c" stroke="#7aa89f" stroke-width="1.5"/>
-            <text x="288" y="142" fill="#7aa89f" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">openspec-archive</text>
-            <text x="288" y="159" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Sincroniza specs principales. Mueve</text>
-            <text x="288" y="174" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">el change al histórico.</text>
+            <text x="288" y="142" fill="#7aa89f" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">code-review-excellence</text>
+            <text x="288" y="159" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">Revisión crítica y constructiva del</text>
+            <text x="288" y="174" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">código generado antes de commitear.</text>
             <!-- sin skills vs con skills -->
             <line x1="40" y1="212" x2="480" y2="212" stroke="#313342" stroke-width="1"/>
             <rect x="24" y="224" width="220" height="56" rx="10" fill="#1c212c" stroke="#cb7c94" stroke-width="1"/>
@@ -491,14 +488,14 @@
             <text x="89" y="105" text-anchor="middle" fill="#a3b5d6" font-family="Space Grotesk,sans-serif" font-size="10">Integrador.txt</text>
             <rect x="24" y="126" width="130" height="36" rx="8" fill="#1c212c" stroke="#b7cc85" stroke-width="1"/>
             <text x="89" y="149" text-anchor="middle" fill="#b7cc85" font-family="Space Grotesk,sans-serif" font-size="10">Historias de usuario.txt</text>
-            <!-- MCP arrow -->
+            <!-- arrow -->
             <line x1="154" y1="94" x2="192" y2="94" stroke="#e0c15a" stroke-width="1.5"/>
             <polygon points="188,90 198,94 188,98" fill="#e0c15a"/>
-            <text x="173" y="88" text-anchor="middle" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="8">MCP lee</text>
             <!-- agente -->
             <rect x="198" y="64" width="120" height="60" rx="12" fill="#1c212c" stroke="#e0c15a" stroke-width="2"/>
-            <text x="258" y="89" text-anchor="middle" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">sdd-orchestrator</text>
-            <text x="258" y="106" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">/opsx:propose</text>
+            <text x="258" y="83" text-anchor="middle" fill="#e0c15a" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">sdd-orchestrator</text>
+            <text x="258" y="97" text-anchor="middle" fill="#8394A3" font-family="Space Grotesk,sans-serif" font-size="9">/opsx:propose</text>
+            <text x="258" y="113" text-anchor="middle" fill="#7fb4ca" font-family="Space Grotesk,sans-serif" font-size="8">usa skills y MCPs</text>
             <!-- output arrow -->
             <line x1="318" y1="94" x2="356" y2="94" stroke="#e0c15a" stroke-width="1.5"/>
             <polygon points="352,90 362,94 352,98" fill="#e0c15a"/>
